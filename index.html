@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="application-name" content="猫猫下班啦！" data-version="2026.12.23.2">
 <meta name="theme-color" content="#ffcf85">
 <title>猫猫下班啦！ · 叠层三消</title>
 <meta name="description" content="第一关 9 张牌，第二关老板突然加了 180 份待办！工牌、咖啡、电脑，三张一消。七个卡槽，你能准点下班吗？">
@@ -58,39 +59,32 @@ img{pointer-events:none}
 #bubble{--bubble-bg:#fff9e1;position:absolute;background:var(--bubble-bg);border:var(--stroke) solid var(--ink);border-radius:calc(2.3*var(--u));font-size:min(2cqh,1.13cqw);padding:.76em 1.12em;line-height:1.47;letter-spacing:.02em;text-align:center;left:23.6%;top:16.5%;transform:translateX(-50%) rotate(-3.8deg);min-width:8em;max-width:17cqw;box-shadow:0 .35cqh #efa96b,0 .63cqh 0 var(--ink),0 1cqh 1.5cqh #81502c2b;white-space:nowrap;z-index:2;-webkit-text-stroke:.02em}
 #bubble:before{content:"";position:absolute;bottom:-.84em;left:1em;width:1.15em;height:1.15em;border:solid var(--ink);border-width:0 var(--stroke) var(--stroke) 0;transform:skew(-23deg,-12deg) rotate(47deg);background:var(--bubble-bg);box-shadow:.25cqh .2cqh 0 var(--ink)}
 #bubble em{font-style:normal;color:#cc4b23;font-weight:900}
-#bubble.pop{animation:talk .28s ease}
-@keyframes talk{50%{transform:translateX(-50%) scale(1.055) rotate(-5deg)}}
 /* Tiles are separate native buttons so touch, keyboard and screen readers all work. */
 #board{position:absolute;width:calc(var(--tile)*8);height:calc(var(--tile)*6);left:50%;top:41%;transform:translate(-50%,-50%);isolation:isolate}
-.tile,.handtile,.flying,.mini{--size:calc(var(--tile)*.985);--edge:max(1.3px,calc(var(--size)*.036));position:absolute;width:var(--size);height:var(--size);display:grid;place-items:center;isolation:isolate;border-radius:20%;color:var(--ink);border:var(--edge) solid var(--ink);background:linear-gradient(#ffdd95 12%,#efad5d 100%);box-shadow:0 calc(.035*var(--size)) 0 #9e5d32,0 calc(.077*var(--size)) calc(.07*var(--size)) #83441b61}
-.tile:before,.handtile:before,.flying:before,.mini:before{content:"";position:absolute;inset:0 0 7%;z-index:-1;background:linear-gradient(158deg,#fffef3 2%,#fffcdf 94%);border-radius:17% 17% 18% 18%;box-shadow:inset 0 calc(.033*var(--size)) 0 white,inset 0 calc(-.03*var(--size)) 0 #ffe5b0,0 calc(.021*var(--size)) 0 #cb894b}
-.tile .art,.handtile .art,.flying .art,.mini .art{width:76%;height:76%;transform:translateY(-4%);transition:transform .11s;filter:drop-shadow(0 .12cqh 0 #c5764b67)}
-.tile{left:calc(50% + (var(--x) - .493)*var(--tile));top:calc(50% + (var(--y) - .493)*var(--tile));z-index:var(--z);transition:filter .15s,transform .13s cubic-bezier(.15,1.1,.46,1.28)}
-.tile.covered{filter:brightness(.72) saturate(.65) sepia(.075);cursor:default}
-.tile.covered .art{opacity:.82}
-.tile.covered:before{background:#f6eddb}
-.tile.dealt{animation:deal .29s backwards cubic-bezier(.25,.95,.38,1.32);animation-delay:var(--delay)}
-@keyframes deal{0%{transform:translateY(-1.8cqh) scale(.84);opacity:0}100%{transform:none;opacity:1}}
+.tile,.handtile,.mini{--size:calc(var(--tile)*.985);--edge:max(1.3px,calc(var(--size)*.036));position:absolute;width:var(--size);height:var(--size);display:grid;place-items:center;isolation:isolate;border-radius:20%;color:var(--ink);border:var(--edge) solid var(--ink);background:linear-gradient(#ffdd95 12%,#efad5d 100%);box-shadow:0 calc(.035*var(--size)) 0 #9e5d32,0 calc(.077*var(--size)) calc(.07*var(--size)) #83441b61}
+.tile:before,.handtile:before,.mini:before{content:"";position:absolute;inset:0 0 7%;z-index:-1;background:linear-gradient(158deg,#fffef3 2%,#fffcdf 94%);border-radius:17% 17% 18% 18%;box-shadow:inset 0 calc(.033*var(--size)) 0 white,inset 0 calc(-.03*var(--size)) 0 #ffe5b0,0 calc(.021*var(--size)) 0 #cb894b}
+.tile .art,.handtile .art,.mini .art{width:76%;height:76%;transform:translateY(-4%);transition:transform .11s;filter:drop-shadow(0 .12cqh 0 #c5764b67)}
+.tile{left:calc(50% + (var(--x) - .493)*var(--tile));top:calc(50% + (var(--y) - .493)*var(--tile));z-index:var(--z);touch-action:manipulation}
+.tile.buried{visibility:hidden}
+.tile.covered{cursor:default;background:#ab7d49;border-color:#432f25;box-shadow:0 calc(.035*var(--size)) #70421f}
+.tile.covered:before{background:#f7efdf;box-shadow:inset 0 calc(-.028*var(--size)) #e3cd99}
+.tile.covered:after{content:'';position:absolute;inset:-1px;background:#443b39aa;opacity:.6;border-radius:inherit;pointer-events:none}
+.tile.covered .art{opacity:.79}
 @media(hover:hover){
- .tile:not(.covered):hover,.tile:focus-visible{filter:brightness(1.082);border-color:#c27520;z-index:12}
+ .tile:not(.covered):hover,.tile:focus-visible{border-color:#c27520}
  .cream:hover,.stage-row:hover,.tool:hover,.action:hover,.close:hover{filter:brightness(1.075) saturate(1.08)}
  .tile:not(.covered):hover:not(:active) .art{transform:translateY(-5.5%) scale(1.06)}
  #stage:hover{color:#a64e19}
 }
-.tile:not(.covered):active .art{transform:translateY(-2%) scale(.93)}
+.tile:not(.covered):active .art{transition:none;transform:translateY(-2%) scale(.92)}
 .tile:not(.covered):active:before{background:#ffedaf}
-.tile.unlocked{animation:open .24s both}
-@keyframes open{from{filter:brightness(.74)}55%{filter:brightness(1.2)}to{filter:none}}
-#motion{position:absolute;inset:0;pointer-events:none;z-index:5}
-.flying{will-change:transform;left:0;top:0}
+
 #rack{position:absolute;left:50%;top:78.35%;transform:translate(-50%,-50%);width:min(75cqh,44cqw);padding:calc(1.13*var(--u)) calc(1.65*var(--u)) calc(1.3*var(--u));border:calc(1.12*var(--stroke)) solid var(--ink);border-radius:calc(2.6*var(--u));background:linear-gradient(175deg,#ffcf83 0%,#ffbf6e 72%,#f7ae59);box-shadow:inset 0 .38cqh #ffe1a1,inset 0 -.43cqh #e89043,0 .67cqh 0 #bd6b36,0 1.03cqh 0 #633418,0 1.34cqh .72cqh #a55a3057}
 #slots{display:grid;grid-template-columns:repeat(7,1fr);gap:calc(.62*var(--u))}
 .slot{position:relative;display:grid;place-items:center;aspect-ratio:1;background:#d99252;border:max(1.2px,calc(.26*var(--u))) solid #904c28;border-radius:18%;box-shadow:inset 0 .44cqh 0 #bb6d37,0 .26cqh #ffe19b;color:#bd743c}
 .slot>.ui{width:49%;height:49%;transform:rotate(-9deg) translateY(5%);filter:drop-shadow(0 .18cqh #efb564)}
 .slot:nth-child(even)>.ui{transform:rotate(9deg) translateY(5%)}
 .handtile{width:101%;height:101%;--size:min(9.4cqh,5.35cqw);--edge:max(1.3px,calc(var(--size)*.032));box-shadow:0 .15cqh #92462563}
-.slot.touchdown>.handtile{animation:land .21s}
-@keyframes land{50%{transform:scale(1.1,.89)}}
 #rack.danger .slot:last-child{background:#ffbd8d;animation:pulse .85s ease infinite alternate;color:#bc4933;border-color:#b34e32}
 @keyframes pulse{to{background:#ff7e65;box-shadow:0 0 .84cqh #e04721}}
 #tools{gap:calc(var(--u)*3.2);position:absolute;top:92.28%;left:50%;transform:translate(-50%,-50%)}
@@ -128,7 +122,7 @@ img{pointer-events:none}
  #bubble{font-size:2.36cqh;left:22.4%;top:15.8%}
  .logo{left:2.25cqw}
 }
-.tile,.mini,.flying,.handtile,.slot,.paw-icon{grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.tile,.mini,.handtile,.slot,.paw-icon{grid-template:minmax(0,1fr)/minmax(0,1fr)}
 #slots{grid-template-columns:repeat(7,minmax(0,1fr))}
 /* Menus, results and the local score slip */
 .daily .ui{width:1.34em;height:1.34em}
@@ -214,7 +208,7 @@ h2{font-size:3.7cqh;letter-spacing:.035em;line-height:1.2;-webkit-text-stroke:.0
 #board{--step-x:calc(var(--tile)*.94);--step-y:var(--tile)}
 #board.intro{--tile:min(16.25cqh,10cqw);--step-x:calc(var(--tile)*1.22);--step-y:calc(var(--tile)*1.135);width:calc(4*var(--tile));height:calc(3.45*var(--tile))}
 .tile{--size:calc(var(--tile)*.92);left:calc(50% + var(--x)*var(--step-x) - var(--size)*.5);top:calc(50% + var(--y)*var(--step-y) - .493*var(--tile));height:calc(var(--tile)*.987);border-radius:18% / 16%}
-.tile .art,.handtile .art,.flying .art{width:83%;height:80%}
+.tile .art,.handtile .art{width:83%;height:80%}
 .intro .tile{--size:calc(var(--tile)*.89);--edge:max(1.7px,calc(var(--size)*.027));height:var(--tile);border-radius:17% / 15%;box-shadow:0 calc(.03*var(--size)) #99522c,0 calc(.08*var(--size)) calc(.085*var(--size)) #83441b52}
 .intro .tile:before{border-radius:15% / 14%}
 .intro .tile .art{width:85%;height:82%}
@@ -230,13 +224,17 @@ h2{font-size:3.7cqh;letter-spacing:.035em;line-height:1.2;-webkit-text-stroke:.0
 #notice.warn{background:linear-gradient(#fff9d2,#ffca68);color:#753319}
 #notice.bad{background:linear-gradient(#fff0d3,#ff9979);color:#7d291d;box-shadow:inset 0 .25cqh #fffbdf,0 .32cqh #67301b,0 .75cqh 1cqh #69200f29}
 .is-saying #stage{visibility:hidden}
-#notice.arrive{animation:popNote .35s cubic-bezier(.22,1.3,.47,1) both}
-#notice.bad.arrive{animation:bossNote .38s ease-out both}
-#notice.leave{animation:noteAway .2s ease-in both}
-@keyframes popNote{0%{opacity:0;transform:translate(-50%,-52%) scale(.76)}68%{transform:translate(-50%,5%) scale(1.04)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
-@keyframes bossNote{0%{opacity:0;transform:translate(-50%,-52%) scale(.86)}34%{opacity:1;transform:translate(-54%,0) rotate(-2.2deg)}58%{transform:translate(-47%,0) rotate(1.7deg)}79%{transform:translate(-51%,0) rotate(-.7deg)}100%{transform:translate(-50%,0)}}
-@keyframes noteAway{to{opacity:0;transform:translate(-50%,-32%) scale(.9)}}
+#notice.leave{opacity:0;translate:0 -26%;transition:opacity .17s ease-in,translate .17s ease-in}
 @container(max-height:560px){#notice{font-size:min(2.83cqh,1.65cqw);height:5.65cqh;top:.64cqh}#notice .noticeArt{height:1.3em;width:1.3em}}
+
+/* Keep the stationary scene separate from the little moving pieces. */
+.office{transform:translate3d(-50%,-50%,0)}
+#board,#rack{contain:layout style}
+#rack{will-change:transform}
+#board .tile .art,.slot .art,.slot>.ui{filter:none}
+.handtile{pointer-events:none}
+.handtile.trio:after{content:'';position:absolute;pointer-events:none;inset:-36%;background:radial-gradient(circle at 21% 15%,#fff9b4 0 4%,transparent 5%),radial-gradient(circle at 80% 11%,#fff 0 4%,transparent 5%),radial-gradient(circle at 94% 55%,#ffba40 0 3%,transparent 4%),radial-gradient(circle at 12% 63%,#fff 0 3%,transparent 4%);animation:littleBurst .125s .08s ease-out both}
+@keyframes littleBurst{from{opacity:0;transform:scale(.42)}45%{opacity:1}to{opacity:0;transform:scale(1.52)}}
 
 </style>
 </head>
@@ -564,7 +562,6 @@ h2{font-size:3.7cqh;letter-spacing:.035em;line-height:1.2;-webkit-text-stroke:.0
       <button id="shuffle" class="tool sky" aria-label="洗牌" title="将卡槽里的牌放回桌面，重洗剩下的牌"><svg class="ui swap"><use href="#i-arrows-shuffle"/></svg><span>洗牌</span><b class="count" id="mixes">1</b></button>
     </section>
     <button id="fullscreen" class="cream round" title="全屏" aria-label="全屏"><svg class="ui"><use href="#i-maximize"/></svg></button>
-    <div id="motion" aria-hidden="true"></div>
   </main>
   <div id="scrim" hidden>
     <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1"></section>
@@ -2210,7 +2207,8 @@ function officeLines() {
     tense:['warn','alarm-clock'],full:['bad','envelope'],lost:['bad','alarm-clock'],win:['good','trophy']
   };
   const used=new Set(), bags=Object.create(null);
-  let last='', hideTimer, removeTimer;
+  let last='', hideTimer, removeTimer, arrival;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   function draw(group){
     if(!bags[group]?.length){
       const list=bags[group]=groups[group].slice();
@@ -2224,6 +2222,7 @@ function officeLines() {
   }
   function stop(){
     clearTimeout(hideTimer);clearTimeout(removeTimer);
+    arrival?.cancel();arrival=null;
     pop.hidden=true;pop.className='';words.textContent='';
     frame.classList.remove('is-saying');
   }
@@ -2237,10 +2236,14 @@ function officeLines() {
     pop.className=tone;
     pop.hidden=false;
     frame.classList.add('is-saying');
-    void pop.offsetWidth;
-    pop.classList.add('arrive');
+    if(!reduce.matches){
+      const points=tone==='bad'?
+        [{translate:'0 -36%',opacity:0},{translate:'-3% 0',opacity:1,offset:.4},{translate:'2% 0',offset:.68},{translate:'0 0'}]:
+        [{translate:'0 -42%',scale:.83,opacity:0},{translate:'0 3%',scale:1.03,opacity:1,offset:.68},{translate:'0 0',scale:1}];
+      arrival=pop.animate(points,{duration:215,easing:'ease-out'});
+    }
     hideTimer=setTimeout(()=>{
-      pop.classList.replace('arrive','leave');
+      pop.classList.add('leave');
       removeTimer=setTimeout(stop,195);
     },group==='tense'?1310:group==='lost'?2470:1830);
   }
@@ -2263,8 +2266,9 @@ const $ = id => document.getElementById(id);
 const svg = (key,prefix='i',cls='ui') => '<svg class="'+cls+'" aria-hidden="true"><use href="#'+prefix+'-'+key+'"/></svg>';
 const art = key => svg(key,'p','art');
 const face = k => art(E.pieces[k][0]);
-const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const rotated = () => matchMedia('(orientation:portrait)').matches;
+const reducedPref=matchMedia('(prefers-reduced-motion: reduce)'), vertical=matchMedia('(orientation:portrait)');
+const reduced = () => reducedPref.matches;
+const rotated = () => vertical.matches;
 const today = () => E.dailyKey();
 const memoryKey = 'cats-off-duty.5';
 const fmt = t => [Math.floor(t/60000), Math.floor(t/1000)%60].map(a=>String(a).padStart(2,'0')).join(':');
@@ -2285,8 +2289,12 @@ if(!Object.keys(data.games).length) {
   }catch{}
 }
 if(data.games[3]?.seed!==today())delete data.games[3];
-let g, mark=0, timer=0, popTimer=0, audio, modal='', activeMotion=null, buttonFocus=null;
-let nodes=[], lastCleared=-1;
+let g, mark=0, timer=0, audio, modal='', activeMotion=null, buttonFocus=null;
+let nodes=[], lastCleared=-1, under=[], aligned=[], hudIndex=-1, hudDate='';
+const slots=[], soundBank=new Map();
+let rackRects;
+const icons=E.pieces.map((_,k)=>face(k));
+const label=(el,s)=>{if(el.textContent!==String(s))el.textContent=s;};
 function persist(){
   try{localStorage.setItem(memoryKey,JSON.stringify(data));}catch{}
 }
@@ -2325,7 +2333,18 @@ function tone(freq,seconds=.09,volume=.24,slide=0,delay=0,wave=0){
   try {
     if(!audio)audio=createSound();
     if(audio.ctx.state==='suspended')audio.ctx.resume().catch(()=>{});
-    const play=()=>{if(data.sound)audio.play(volume,0,freq,.005,.005,seconds,wave,1.1,slide);};
+    const play=()=>{
+      if(!data.sound)return;
+      const key=[freq,seconds,volume,slide,wave].join('/');
+      const buffer=soundBank.get(key);
+      if(buffer){
+        const src=audio.ctx.createBufferSource();src.buffer=buffer;
+        src.connect(audio.ctx.destination);src.start();
+      }else{
+        const src=audio.play(volume,0,freq,.005,.005,seconds,wave,1.1,slide);
+        if(src?.buffer)soundBank.set(key,src.buffer);
+      }
+    };
     delay?setTimeout(play,delay):play();
   }catch{}
 }
@@ -2339,10 +2358,15 @@ function chime(type){
   if(type==='full') [392,330,261].forEach((n,i)=>tone(n,.25,.19,-.8,i*123,1));
   if(type==='tap') tone(470,.054,.15,1);
 }
+let lastSpeech='', speechAnimation;
 function speak(content){
-  if($('bubble').innerHTML===content)return;
-  $('bubble').innerHTML=content;
-  $('bubble').classList.remove('pop');void $('bubble').offsetWidth;$('bubble').classList.add('pop');
+  if(lastSpeech===content)return;
+  lastSpeech=content;
+  const b=$('bubble');b.innerHTML=content;
+  if(!reduced()){
+    speechAnimation?.cancel();
+    speechAnimation=b.animate([{scale:1},{scale:1.045},{scale:1}],{duration:170,easing:'ease-out'});
+  }
 }
 function focusKind(){
   const ks=g.hand.map(t=>t.k);
@@ -2382,80 +2406,106 @@ function talk(message){
   if(g.board.length-n<g.board.length/2)return speak('下班倒计时，<br>小鱼干在等我！');
   speak(['咖啡还热着，<br>再来一组！','漂亮！<br>离下班又近一步～','继续继续，<br>今天不加班喵！','消满 <em>4 组</em>，<br>我就来帮忙！'][n/3%4]);
 }
+// Record the reverse cover graph once per deal. A pickup only affects cells below the removed tile.
 function buildBoard(deal){
-  const board=$('board'); board.replaceChildren();
-  const intro=!!E.levels[g.index].intro;
+  const board=$('board'),level=E.levels[g.index],cells=level.cells;
+  const intro=!!level.intro;
   board.classList.toggle('intro',intro);
   $('paw').classList.toggle('helper',intro);
   $('pawText').textContent=intro?'猫爪提示':'猫爪救场';
   $('charge').hidden=intro;
-  nodes=E.levels[g.index].cells.map(({x,y,z,id})=>{
+  under=cells.map(()=>[]);
+  aligned=cells.map(cell=>{
+    cell.above.forEach(id=>under[id].push(cell.id));
+    return cell.above.filter(id=>cells[id].x===cell.x&&cells[id].y===cell.y);
+  });
+  const fragment=document.createDocumentFragment();
+  nodes=cells.map(({x,y,z,id})=>{
     const el=document.createElement('button');
     el.type='button';el.className='tile';
     el.style.setProperty('--x',x);el.style.setProperty('--y',y);el.style.setProperty('--z',z);
     el.dataset.id=id;
-    if(deal&&!reduced()){
-      el.style.setProperty('--delay',(z*41+Math.abs(x)*19+(y+3)*10)+'ms');
-      el.classList.add('dealt');
-      el.addEventListener('animationend',()=>el.classList.remove('dealt'),{once:true});
-    }
-    board.append(el);
+    fragment.append(el);
     return el;
   });
+  board.replaceChildren(fragment);
+  if(deal&&!reduced()){
+    // Animate one layer instead of animating up to 207 overlapping buttons.
+    board.animate([{opacity:0,translate:'0 -9px'},{opacity:1,translate:'0 0'}],{duration:160,easing:'ease-out'});
+  }
 }
-function paintBoard(){
-  nodes.forEach((el,id)=>{
-    const k=g.board[id];if(el.hidden!==(k<0))el.hidden=k<0;
-    if(k<0)return;
-    const dim=E.levels[g.index].cells[id].above.some(n=>g.board[n]>=0);
-    if(el.dataset.face!==String(k)){
-      el.innerHTML=face(k);el.dataset.face=k;
-      el.title=E.pieces[k][1];
-      el.removeAttribute('aria-disabled');
-    }
-    const wasDim=el.classList.contains('covered');
-    if(el.hasAttribute('aria-disabled')&&wasDim===dim)return;
-    el.classList.toggle('covered',dim);el.tabIndex=dim?-1:0;
-    el.setAttribute('aria-disabled',String(dim));
-    el.setAttribute('aria-label',E.pieces[k][1]+(dim?'（被压住）':''));
-    if(wasDim&&!dim&&!reduced()){
-      el.classList.add('unlocked');
-      setTimeout(()=>el.classList.remove('unlocked'),290);
-    }
-  });
+function paintCell(id){
+  const el=nodes[id],k=g.board[id];
+  if(k<0){if(!el.hidden)el.hidden=true;return;}
+  const dim=E.levels[g.index].cells[id].above.some(n=>g.board[n]>=0);
+  const buried=dim&&aligned[id].some(n=>g.board[n]>=0);
+  if(el.hidden)el.hidden=false;
+  if(el.buried!==buried){
+    el.buried=buried;
+    el.classList.toggle('buried',buried);
+  }
+  if(!buried&&el.artIndex!==k){
+    el.innerHTML=icons[k];el.artIndex=k;
+  }
+  if(el.dim===dim&&el.cardFace===k)return;
+  el.dim=dim;el.cardFace=k;el.dataset.face=k;
+  el.classList.toggle('covered',dim);el.tabIndex=dim?-1:0;
+  el.setAttribute('aria-disabled',String(dim));
+  el.setAttribute('aria-label',E.pieces[k][1]+(dim?'（被压住）':''));
 }
-function renderHand(cards=g.hand,hide=-1){
-  $('slots').innerHTML=Array.from({length:E.SLOTS},(_,i)=>{
-    const c=cards[i];
-    const inner=c?'<div class="handtile" data-k="'+c.k+'" style="'+(hide===i?'visibility:hidden':'')+'">'+face(c.k)+'</div>':svg('paw');
-    return '<div class="slot" aria-label="'+(c?E.pieces[c.k][1]:'空位')+'">'+inner+'</div>';
-  }).join('');
-  $('rack').classList.toggle('danger',cards.length>=6);
-  $('rack').setAttribute('aria-label','卡槽已用 '+cards.length+' 格，共 7 格');
+function paintBoard(id){
+  if(id===undefined){nodes.forEach((_,i)=>paintCell(i));return;}
+  nodes[id].hidden=true;
+  under[id].forEach(paintCell);
+}
+// Stable slots keep earlier flights alive when a second card arrives.
+function renderHand(cards=g.hand){
+  const rack=$('rack');
+  if(!slots.length){
+    for(let i=0;i<E.SLOTS;i++){
+      const slot=document.createElement('div');slot.className='slot';
+      slot.innerHTML=svg('paw');slot.setAttribute('aria-label','空位');slot.cardId=-1;
+      slots.push(slot);$('slots').append(slot);
+    }
+  }
+  for(let i=0;i<E.SLOTS;i++){
+    const slot=slots[i],c=cards[i],id=c?.id??-1;
+    if(id===slot.cardId&&slot.kind===c?.k)continue;
+    slot.cardId=id;slot.kind=c?.k;
+    slot.setAttribute('aria-label',c?E.pieces[c.k][1]:'空位');
+    slot.innerHTML=c?'<div class="handtile" data-k="'+c.k+'">'+icons[c.k]+'</div>':svg('paw');
+  }
+  if(rack.used!==cards.length){
+    rack.used=cards.length;
+    rack.classList.toggle('danger',cards.length>=6);
+    rack.setAttribute('aria-label','卡槽已用 '+cards.length+' 格，共 7 格');
+  }
 }
 function hud(){
   const idx=g.index,l=E.levels[idx];
-  $('level').textContent=idx===3?'每日挑战':'第 '+(idx+1)+' 关';
-  $('stageName').textContent=idx===3?g.seed.slice(5).replace('-',' / '):l.name;
-  $('daily').innerHTML=idx===3?svg('layout-grid')+'<span>闯关模式</span>':art('calendar')+'<span>每日挑战</span>';
-  $('daily').title=idx===3?'闯关模式':'每日挑战';
-  const n=E.cleared(g);
-  $('bar').style.width=(100*n/g.board.length)+'%';
-  $('meter').setAttribute('aria-valuenow',n);$('meter').setAttribute('aria-valuemax',g.board.length);
-  $('fraction').textContent=n+' / '+g.board.length;
-  $('undos').textContent=g.undos;
-  $('mixes').textContent=g.mixes;
+  if(hudIndex!==idx||hudDate!==g.seed){
+    hudIndex=idx;hudDate=g.seed;
+    label($('level'),idx===3?'每日挑战':'第 '+(idx+1)+' 关');
+    label($('stageName'),idx===3?g.seed.slice(5).replace('-',' / '):l.name);
+    $('daily').innerHTML=idx===3?svg('layout-grid')+'<span>闯关模式</span>':art('calendar')+'<span>每日挑战</span>';
+    $('daily').title=idx===3?'闯关模式':'每日挑战';
+    $('meter').setAttribute('aria-valuemax',g.board.length);
+  }
+  const n=E.cleared(g),fraction=n+' / '+g.board.length;
+  if($('fraction').textContent!==fraction){
+    $('bar').style.width=(100*n/g.board.length)+'%';
+    $('meter').setAttribute('aria-valuenow',n);label($('fraction'),fraction);
+  }
+  label($('undos'),g.undos);label($('mixes'),g.mixes);
   $('undo').classList.toggle('used',!g.undos);
   $('shuffle').classList.toggle('used',!g.mixes);
-  $('paw').classList.toggle('ready',g.charge===E.POWER);
-  if(l.intro){
-    $('paw').title='找出可以消掉的一组牌';
-    $('paw').setAttribute('aria-label','猫爪提示');
-    return;
-  }
-  $('paw').title=g.charge===E.POWER?'猫爪已就绪，优先消除槽里的对子':'猫爪能量 '+g.charge+' / '+E.POWER;
-  $('paw').setAttribute('aria-label','猫爪救场，能量 '+g.charge+' / '+E.POWER);
-  [...$('charge').children].forEach((part,i)=>part.classList.toggle('on',g.charge>i));
+  const paw=$('paw'),p=l.intro?-1:g.charge;
+  if(paw.power===p)return;
+  paw.power=p;
+  paw.classList.toggle('ready',p===E.POWER);
+  paw.title=l.intro?'找出可以消掉的一组牌':p===E.POWER?'猫爪已就绪，优先消除槽里的对子':'猫爪能量 '+p+' / '+E.POWER;
+  paw.setAttribute('aria-label',l.intro?'猫爪提示':'猫爪救场，能量 '+p+' / '+E.POWER);
+  [...$('charge').children].forEach((part,i)=>part.classList.toggle('on',p>i));
 }
 function refresh(deal=false,msg){
   if(deal)buildBoard(true);
@@ -2482,29 +2532,33 @@ function burst(el,n=14){
     scalar:Math.max(.48,Math.min(1,Math.min(innerHeight,innerWidth)/950)),origin:{x:(r.x+r.width/2)/innerWidth,y:(r.y+r.height/2)/innerHeight},
     colors:['#f75f46','#ffffbd','#40ddb2','#ffb41b','#ffffff'],shapes:['star','circle'],zIndex:12,disableForReducedMotion:true});
 }
+// The engine commits immediately. Only the three-card flash or the full-tray dialog uses a timer.
 function finishMotion(){
   if(!activeMotion)return;
-  activeMotion.forEach(clearTimeout);activeMotion=null;
-  $('motion').replaceChildren();renderHand();finishTurn(true);
+  clearTimeout(activeMotion);
+  activeMotion=null;
+  renderHand();
+  finishTurn(true);
 }
-function flight(rect,move){
-  const cell=$('slots').children[move.at], end=localRect(cell);
-  const fly=document.createElement('div');
-  fly.className='flying';fly.style.width=rect.w+'px';fly.style.height=rect.h+'px';fly.innerHTML=face(move.k);
-  $('motion').append(fly);
-  const dest=end.x+(end.w-rect.w)/2;
-  const fy=end.y+(end.h-rect.h)/2;
-  fly.animate([{transform:'translate('+rect.x+'px,'+rect.y+'px)'},{offset:.38,transform:'translate('+(rect.x*.58+dest*.42)+'px,'+(rect.y*.58+fy*.42-rect.h*.52)+'px) scale(1.1) rotate(-6deg)'},{transform:'translate('+dest+'px,'+fy+'px) scale('+(end.w/rect.w)+')'}],{duration:173,fill:'both',easing:'cubic-bezier(.27,.55,.38,1)'});
-  activeMotion=[setTimeout(()=>{
-    fly.remove();
-    cell.firstElementChild.style.visibility='visible';
-    cell.classList.add('touchdown');
-    if(!move.matched){finishMotion();return;}
-    const trio=[...$('slots').querySelectorAll('[data-k="'+move.k+'"]')];
-    burst(trio[1]||cell);
-    for(const e of trio)e.animate([{transform:'scale(1)'},{transform:'scale(1.13)',offset:.38},{transform:'scale(.42) translateY(-35%)',opacity:0}],{duration:185,fill:'both'});
-    activeMotion.push(setTimeout(finishMotion,188));
-  },162)];
+function flight(rect,end,move){
+  const arrival=slots[move.at].firstElementChild;
+  const x=rect.x-end.x+(rect.w-end.w)/2,y=rect.y-end.y+(rect.h-end.h)/2;
+  const ratio=rect.w/end.w;
+  arrival.animate([
+    {transform:'translate3d('+x+'px,'+y+'px,0) scale('+ratio+')'},
+    {offset:.78,transform:'translate3d(0,0,0) scale(1.055)'},
+    {transform:'none'}
+  ],{duration:124,easing:'cubic-bezier(.16,.56,.36,1)'});
+  if(move.matched){
+    for(const slot of slots){
+      if(slot.kind!==move.k)continue;
+      const tile=slot.firstElementChild;
+      tile.classList.add('trio');
+      tile.animate([{transform:'scale(1.04)',opacity:1},{transform:'scale(.5) translateY(-28%)',opacity:0}],
+        {delay:115,duration:92,easing:'ease-in',fill:'forwards'});
+    }
+    activeMotion=setTimeout(finishMotion,207);
+  } else if(g.hand.length===E.SLOTS)activeMotion=setTimeout(finishMotion,110);
 }
 function take(id){
   finishMotion();
@@ -2517,17 +2571,21 @@ function take(id){
     }
     return;
   }
-  const rect=localRect(nodes[id]);
   updateTime();
   const wasKey=document.activeElement===nodes[id]&&nodes[id].matches(':focus-visible');
-  const m=E.pick(g,id);
-  updateTime();paintBoard();hud();save();talk();lastCleared=E.cleared(g);
+  const m=E.pick(g,id),animate=!reduced();
+  // Read both positions before mutating the DOM, so a tap doesn't force a second layout.
+  if(animate&&!rackRects)rackRects=slots.map(localRect);
+  const rect=animate?localRect(nodes[id]):null,end=animate?rackRects[m.at]:null;
+  updateTime();paintBoard(id);renderHand(animate?m.pending:g.hand);
+  if(m.matched)hud();
+  save();talk();lastCleared=E.cleared(g);
   if(m.matched)moments.match(E.pieces[m.k][0],E.status(g)==='won');
   else if(g.index!==0&&g.hand.length===6)moments.say('tense');
   else if(g.hand.length===7)moments.stop();
   chime(m.matched?'match':'take');
-  if(reduced()){renderHand();finishTurn(true);}
-  else {renderHand(m.pending,m.at);flight(rect,m);}
+  if(animate)flight(rect,end,m);
+  else finishTurn(true);
   if(wasKey)nodes.find(e=>!e.hidden&&e.tabIndex===0)?.focus({preventScroll:true});
 }
 function useTool(tool){
@@ -2708,6 +2766,9 @@ async function fullScreen(){
   }catch{present('当前浏览器不支持全屏');}
 }
 function wire(){
+  $('board').addEventListener('pointerdown',()=>{
+    if(data.sound&&!audio)try{audio=createSound();}catch{}
+  },{passive:true});
   $('board').addEventListener('click',ev=>{
     const target=ev.target.closest('[data-id]');
     if(target&&!target.hidden)take(Number(target.dataset.id));
@@ -2744,7 +2805,8 @@ function wire(){
   });
   document.addEventListener('visibilitychange',()=>{updateTime();save();});
   window.addEventListener('pagehide',()=>{updateTime();save();});
-  window.addEventListener('resize',finishMotion);
+  window.addEventListener('resize',()=>{rackRects=null;finishMotion();});
+  if(window.ResizeObserver)new ResizeObserver(()=>rackRects=null).observe($('rack'));
 }
 wire();setSound();
 const init=E.levels[data.index]?data.index:0;
